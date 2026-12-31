@@ -1,6 +1,6 @@
 # 🛡️ รหัสยืนยัน Google reCAPTCHA สำหรับ Discuz! X5.0 (`cdc_recaptcha`)
 
-![Version](https://img.shields.io/badge/version-v2.0.0-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.0.1-blue.svg)
 ![Discuz](https://img.shields.io/badge/Discuz!-X5.0-orange.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.0_--_8.3-777BB4.svg)
 ![i18n](https://img.shields.io/badge/i18n-TH_%7C_EN-10B981.svg)
@@ -31,7 +31,7 @@
 
 ```text
 cdc_recaptcha/
-├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.0)
+├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.1)
 ├── index.htm                             # ไฟล์ว่าง 1 byte ป้องกัน Directory Listing (ครบทุกโฟลเดอร์ย่อย)
 ├── install.php                           # สคริปต์ติดตั้ง X5.0 (ตรวจ PHP 8.0+ & อัปเดตแคช)
 ├── upgrade.php                           # สคริปต์อัปเกรดแบบ Versioned ($fromversion + version_compare)
@@ -182,6 +182,7 @@ node --check "source/plugin/cdc_recaptcha/static/recaptcha.js"
 
 > ดูรายละเอียดการเปลี่ยนแปลงทั้งหมดแบบเต็มได้ที่ **[CHANGELOG.md](CHANGELOG.md)**
 
+* **v2.0.1 (2027-01-01):** แก้ไขบั๊กกล่อง reCAPTCHA ถูกตัดซ่อนโดย `.comiis_login_sec`/`.dzth_login_sec` และแก้แถว "รหัสยืนยัน:" ชิดซ้ายไม่ตรงแนว `.rfm` บนหน้า Login/Register พร้อมป้องกัน Event Bubbling ใน Fastpost
 * **v2.0.0 (2027-01-01):** Refactor เต็มรูปแบบสู่มาตรฐาน Discuz! X5.0 (MitFrame / PHP 8.0–8.3), Manifest JSON, Namespace `lib/*`, Native Mobile Touch, Auto-Dark Mode, Hostname Verification, AdminCP Status & Connectivity Test, Provider-Adapter Blueprint และ i18n TH/EN ครบ 100%
 * **v1.1.3 (2020-01-11):** รุ่นต้นน้ำจาก `popcorner` สำหรับ Discuz! X3.4/X3.5
 

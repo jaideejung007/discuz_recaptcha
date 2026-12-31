@@ -10,14 +10,8 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.0
+ * @version 2.0.1
  */
-
-.dzth-cap-host {
-	display: inline-block;
-	vertical-align: top;
-	max-width: 100%;
-}
 
 .dzth-cap-host--mobile {
 	display: block;
@@ -33,12 +27,45 @@
 	max-width: 100%;
 }
 
+/* รีเซ็ตสไตล์ทับซ้อนของธีมที่บังคับ span[id*="vseccode_"] เป็น position:absolute 100x36px สำหรับรูปภาพ (discuz_theme_n7 / dzth_carbon_next) */
+.dzth-cap-host span[id^="vseccode_"].dzth-cap-slot,
+.comiis_login_sec span[id^="vseccode_"].dzth-cap-slot,
+.dzth_login_sec span[id^="vseccode_"].dzth-cap-slot {
+	position: static !important;
+	top: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	left: auto !important;
+	display: inline-block !important;
+	width: auto !important;
+	max-width: 100% !important;
+	height: auto !important;
+	min-height: 0 !important;
+	line-height: 1.5 !important;
+	text-align: left !important;
+	cursor: default !important;
+	overflow: visible !important;
+}
+
+.dzth-cap-host .rfm th,
+.dzth-cap-host .rfm td {
+	vertical-align: top;
+}
+
+.dzth-cap-host .comiis_login_sec,
+.dzth-cap-host .dzth_login_sec {
+	line-height: 1.5;
+	text-align: left;
+}
+
 .dzth-cap {
 	display: inline-flex;
 	flex-direction: column;
 	gap: 6px;
 	max-width: 100%;
 	box-sizing: border-box;
+	line-height: 1.5;
+	text-align: left;
 	color: var(--dzth-text-primary, var(--comiis-text-primary, #333333));
 }
 

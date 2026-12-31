@@ -1,5 +1,17 @@
 # CHANGELOG - Google reCAPTCHA for Discuz! X5.0 (`cdc_recaptcha`)
 
+## v2.0.1 (2027-01-01)
+
+🆙 v2.0.1: แก้ไขบั๊กกล่อง reCAPTCHA ไม่แสดงผลและแถว "รหัสยืนยัน:" ชิดซ้ายบนหน้า Login/Register ของธีม `discuz_theme_n7` และ `dzth_carbon_next`
+Description:
+- 🐛 [Bug Fix] รีเซ็ตสไตล์ทับซ้อนของธีม (`.comiis_login_sec span[id*="vseccode_"]` และ `.dzth_login_sec span[id*="vseccode_"]` ที่บังคับ `position: absolute; width: 100px; height: 36px; overflow: hidden;` สำหรับภาพ Captcha) ทำให้กล่อง Google reCAPTCHA v2 และปุ่มรีเฟรช/ช่วยเหลือแสดงผลเต็มขนาดทั้งบนหน้า Login, Register และ Popup Modal
+- 🎨 [UI/UX] ถอด `display: inline-block` ออกจาก `.dzth-cap-host` เพื่อให้แถว `.rfm` ของรหัสยืนยันจัดกึ่งกลาง (`margin: 0 auto`) ตรงแนวเดียวกับช่องชื่อผู้ใช้/รหัสผ่าน 100% พร้อมรีเซ็ต `line-height: 1.5; text-align: left;` ภายใน `.dzth-cap`
+- 🐛 [Bug Fix] ป้องกัน Event Bubbling บน `.dzth-cap` ไม่ให้การกดปุ่มรีเฟรช/ช่วยเหลือในหน้า Fastpost/Post ไปกระตุ้น `showMenu()` ของ `seccheck_post.php`, ปรับการคำนวณขนาดอัตโนมัติ (`size = auto`) ตามความกว้างคอนเทนเนอร์ และตัด `<br />` ว่างส่วนเกินใต้กล่องวิดเจ็ต
+- 📝 [UI/UX] อัปเดตเอกสาร `CHANGELOG.md`, `README.md` และ `AGENTS.md` ให้สอดคล้องกับรุ่น `v2.0.1`
+- 🔖 [Version] อัปเดตเลขเวอร์ชันเป็น `v2.0.1` ใน `discuz_plugin_cdc_recaptcha.json`, `lib/lib_config.php`, `seccode/seccode_recaptcha.php`, `static/recaptcha.css` และ `static/recaptcha.js`
+
+---
+
 ## v2.0.0 (2027-01-01)
 
 🆙 v2.0.0: ปรับโครงสร้างปลั๊กอิน `cdc_recaptcha` เต็มรูปแบบสู่มาตรฐาน Discuz! X5.0 (MitFrame / PHP 8.0–8.3) พร้อมสถาปัตยกรรม Provider-Adapter

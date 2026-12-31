@@ -10,7 +10,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.0
+ * @version 2.0.1
  */
 
 (function (window, document) {
@@ -76,13 +76,19 @@
 		return 'light';
 	}
 
-	function detectSize(mode, isMobile) {
+	function detectSize(mode, isMobile, showEl) {
 		if (mode === 'normal' || mode === 'compact') {
 			return mode;
 		}
 		var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
 		if (vw < 360 || (isMobile && vw < 390)) {
 			return 'compact';
+		}
+		if (showEl && typeof showEl.closest === 'function') {
+			var box = showEl.closest('.comiis_login_from, .dzth_login_from, .fwin, .rfm');
+			if (box && box.clientWidth > 0 && box.clientWidth < 310) {
+				return 'compact';
+			}
 		}
 		return 'normal';
 	}
@@ -282,6 +288,7 @@
 		}
 
 		var labelId = 'dzth_rc_label_' + idhash;
+		var tailPart = sectplcode[2] === '<br />' ? '' : sectplcode[2];
 		var slotHtml = sectplcode[0]
 			+ '<span id="' + labelId + '"></span>'
 			+ sectplcode[1]
@@ -290,7 +297,7 @@
 			+ '<input name="seccodeverify" id="seccodeverify_' + idhash + '" type="hidden" value="" />'
 			+ '<span id="checkseccodeverify_' + idhash + '" class="dzth-cap-check"></span>'
 			+ '<span id="vseccode_' + idhash + '" class="dzth-cap-slot"></span>'
-			+ sectplcode[2]
+			+ tailPart
 			+ sectplcode[3];
 
 		showEl.innerHTML = slotHtml;
@@ -319,7 +326,7 @@
 
 		var cfg = state.config;
 		var theme = detectTheme(cfg.theme);
-		var size = detectSize(cfg.size, cfg.isMobile);
+		var size = detectSize(cfg.size, cfg.isMobile, state.showEl);
 
 		try {
 			state.widgetId = PROVIDER.render(state.widgetBox, {
@@ -394,6 +401,9 @@
 
 		var root = document.createElement('div');
 		root.className = 'dzth-cap' + (cfg.isMobile ? ' dzth-cap--mobile' : '');
+		root.addEventListener('click', function (evt) {
+			evt.stopPropagation();
+		}, false);
 
 		var mainRow = document.createElement('div');
 		mainRow.className = 'dzth-cap__main';
