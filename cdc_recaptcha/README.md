@@ -1,6 +1,6 @@
 # 🛡️ รหัสยืนยัน Google reCAPTCHA สำหรับ Discuz! X5.0 (`cdc_recaptcha`)
 
-![Version](https://img.shields.io/badge/version-v2.0.4-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.0.5-blue.svg)
 ![Discuz](https://img.shields.io/badge/Discuz!-X5.0-orange.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.0_--_8.3-777BB4.svg)
 ![i18n](https://img.shields.io/badge/i18n-TH_%7C_EN-10B981.svg)
@@ -31,7 +31,7 @@
 
 ```text
 cdc_recaptcha/
-├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.4)
+├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.5)
 ├── index.htm                             # ไฟล์ว่าง 1 byte ป้องกัน Directory Listing (ครบทุกโฟลเดอร์ย่อย)
 ├── install.php                           # สคริปต์ติดตั้ง X5.0 (ตรวจ PHP 8.0+ & อัปเดตแคช)
 ├── upgrade.php                           # สคริปต์อัปเกรดแบบ Versioned ($fromversion + version_compare)
@@ -59,9 +59,11 @@ cdc_recaptcha/
 ├── template/
 │   ├── index.htm
 │   ├── hook_style.htm                    # โหลด static/recaptcha.css?{VERHASH} บน PC
+│   ├── seccode_mount.htm                 # Mount DOM + โหลด static/recaptcha.js?{VERHASH} บน PC/AdminCP
 │   └── touch/
 │       ├── index.htm
-│       └── hook_style.htm                # โหลด static/recaptcha.css?{VERHASH} บน Mobile Touch (IN_MOBILE)
+│       ├── hook_style.htm                # โหลด static/recaptcha.css?{VERHASH} บน Mobile Touch (IN_MOBILE)
+│       └── seccode_mount.htm             # Mount DOM + โหลด static/recaptcha.js?{VERHASH} บน Mobile Touch
 └── i18n/                                 # ระบบหลายภาษา Discuz! X5.0 (TH/EN 100% Parity)
     ├── index.htm
     ├── th/
@@ -183,6 +185,7 @@ node --check "source/plugin/cdc_recaptcha/static/recaptcha.js"
 
 > ดูรายละเอียดการเปลี่ยนแปลงทั้งหมดแบบเต็มได้ที่ **[CHANGELOG.md](CHANGELOG.md)**
 
+* **v2.0.5 (2027-01-01):** ย้ายการโหลด `static/recaptcha.js?{VERHASH}` ออกจาก `lib/lib_seccode.php` ไปยัง `template/seccode_mount.htm` และ `template/touch/seccode_mount.htm` เพื่อให้ `discuz-plugin-builder` แปลงลิงก์เป็น `.min.js` อัตโนมัติครบทั้ง PC, Mobile Touch และ AdminCP
 * **v2.0.4 (2027-01-01):** แก้ไขบั๊ก `forum_post.js` ในหน้าตั้งกระทู้ใหม่และตอบกระทู้เต็มหน้าแจ้งรหัสยืนยันไม่ถูกต้องด้วยการซิงก์ `check_right` บน `checkseccodeverify_{idhash}` พร้อมจัดป้าย "รหัสยืนยัน" ให้ชิดด้านบนตรงแนวกล่อง reCAPTCHA
 * **v2.0.3 (2027-01-01):** เพิ่ม `disable.php` ป้องกันล็อกผู้ใช้เมื่อปิดใช้งานปลั๊กอิน, อ่านสถานะตรงจากฐานข้อมูลพร้อมตรวจจับกับดัก `seccodestatus = 0`/แคชล้าสมัย, ปรับข้อความหน้า AdminCP ให้ตรง Discuz! X5.0 ภาษาไทย และปรับ `bindAutoRefresh()` ไม่ให้ล้างกล่องเปล่า
 * **v2.0.2 (2027-01-01):** ลบแถบ Scrollbar แนวตั้งข้างกล่อง reCAPTCHA ในทุกเทมเพลต (`default`, `discuz_theme_n7`, `dzth_carbon_next`) และปรับโหมด `theme = auto` ให้ตรวจความสว่างพื้นหลังหน้าเว็บจริงก่อน Fallback ไปยังโหมดมืดของ OS

@@ -11,7 +11,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.0
+ * @version 2.0.5
  */
 
 namespace cdc_recaptcha;
@@ -83,13 +83,11 @@ class lib_seccode {
 			return '';
 		}
 
-		$verhash = defined('VERHASH') ? (string)constant('VERHASH') : (string)($_G['style']['verhash'] ?? lib_config::PLUGIN_VERSION);
-		$verhash = preg_replace('/[^a-zA-Z0-9._-]/', '', $verhash);
-		$scriptUrl = 'source/plugin/'.lib_config::PLUGIN_ID.'/static/recaptcha.js?'.$verhash;
+		$configAttr = dhtmlspecialchars($json, ENT_QUOTES);
+		$return = '';
+		include template(lib_config::PLUGIN_ID.':seccode_mount');
 
-		return '<div id="dzth_rc_mount_'.$idhash.'" class="dzth-cap-mount" data-idhash="'.$idhash.'" data-config="'.dhtmlspecialchars($json, ENT_QUOTES).'"></div>'
-			.'<script src="'.$scriptUrl.'"></script>'
-			.'<script reload="1">setTimeout(function(){if(window.dzthRecaptcha){window.dzthRecaptcha.mount("'.$idhash.'");}},0);</script>';
+		return trim((string)$return);
 	}
 
 	/**

@@ -1,5 +1,15 @@
 # CHANGELOG - Google reCAPTCHA for Discuz! X5.0 (`cdc_recaptcha`)
 
+## v2.0.5 (2027-01-01)
+
+🆙 v2.0.5: ย้ายการโหลด `static/recaptcha.js` จาก PHP ไปยังเทมเพลต `.htm` (PC & Mobile Touch) รองรับ `discuz-plugin-builder` แปลง `.min.js` อัตโนมัติ 100%
+Description:
+- 🚚 [UI/UX] ย้ายแท็ก Mount DOM และ `<script src="source/plugin/cdc_recaptcha/static/recaptcha.js?{VERHASH}">` ออกจาก `lib/lib_seccode.php` ไปยังเทมเพลตใหม่ `template/seccode_mount.htm` (PC/AdminCP) และ `template/touch/seccode_mount.htm` (Mobile Touch) แล้วเรียกผ่าน `include template('cdc_recaptcha:seccode_mount')` เพื่อให้เครื่องมือ `discuz-plugin-builder` แทนที่ลิงก์เป็น `static/recaptcha.min.js` อัตโนมัติครบทั้ง 4 ไฟล์เทมเพลตและได้ค่า `{VERHASH}` จริงของระบบเสมอ
+- 📝 [UI/UX] อัปเดตเอกสาร `CHANGELOG.md`, `README.md` และ `AGENTS.md` ให้สอดคล้องกับรุ่น `v2.0.5`
+- 🔖 [Version] อัปเดตเลขเวอร์ชันเป็น `v2.0.5` ใน `discuz_plugin_cdc_recaptcha.json`, `lib/lib_seccode.php`, `lib/lib_config.php` และ `seccode/seccode_recaptcha.php`
+
+---
+
 ## v2.0.4 (2027-01-01)
 
 🆙 v2.0.4: แก้ไขบั๊กหน้าตั้งกระทู้และตอบกระทู้เต็มหน้า (`forum_post.js`) แจ้งรหัสยืนยันไม่ถูกต้องแม้ติ๊ก reCAPTCHA แล้ว และจัดแนวป้าย "รหัสยืนยัน" ให้ชิดด้านบน
