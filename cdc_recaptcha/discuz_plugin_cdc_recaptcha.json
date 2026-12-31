@@ -1,7 +1,7 @@
 {
 	"Title": "Discuz! Plugin",
 	"Version": "X5.0",
-	"Time": "2027-01-01 00:20",
+	"Time": "2027-01-01 00:40",
 	"From": "Discuz! TH (https://www.discuzth.com)",
 	"Data": {
 		"plugin": {
@@ -13,7 +13,7 @@
 			"datatables": "",
 			"directory": "cdc_recaptcha/",
 			"copyright": "copyright",
-			"version": "2.0.2",
+			"version": "2.0.3",
 			"__modules": [
 				{
 					"name": "hook",
@@ -243,6 +243,7 @@
 		"intro": "intro",
 		"installfile": "install.php",
 		"upgradefile": "upgrade.php",
-		"uninstallfile": "uninstall.php"
+		"uninstallfile": "uninstall.php",
+		"disablefile": "disable.php"
 	}
 }

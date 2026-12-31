@@ -11,7 +11,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.0
+ * @version 2.0.3
  */
 
 if(!defined('IN_DISCUZ')) {
@@ -31,7 +31,7 @@ $scriptlang['cdc_recaptcha'] = [
 
 	// หน้า AdminCP ตรวจสอบสถานะและทดสอบการเชื่อมต่อ
 	'admin_title_status' => 'สถานะการทำงานของปลั๊กอิน Google reCAPTCHA',
-	'admin_tips' => '<li>ปลั๊กอินนี้เชื่อมต่อกับระบบรหัสยืนยันหลัก (SecCode) ของ Discuz! X5.0 โดยตรง รองรับทั้ง PC และ Mobile Touch อัตโนมัติ</li><li>หลังบันทึก Site Key และ Secret Key แล้ว โปรดไปเลือกใช้ <strong>Google reCAPTCHA v2</strong> ที่เมนู <strong>ระบบป้องกันสแปม → ตั้งค่ารหัสยืนยัน</strong></li><li><strong>หมายเหตุ Google Cloud (2025–2027):</strong> Google ย้ายคีย์ Classic ทั้งหมดเข้า Google Cloud Console แล้ว โดยให้โควตาฟรี <strong>10,000 การตรวจสอบ/เดือน</strong> ต่อโปรเจกต์ หากเกินโควตาต้องผูกบัญชี Billing ใน Google Cloud</li>',
+	'admin_tips' => '<li>ปลั๊กอินนี้เชื่อมต่อกับระบบรหัสยืนยันหลัก (SecCode) ของ Discuz! X5.0 โดยตรง รองรับทั้ง PC และ Mobile Touch อัตโนมัติ</li><li>หลังบันทึก Site Key และ Secret Key แล้ว โปรดไปเลือกใช้ <strong>Google reCAPTCHA v2</strong> ที่เมนู <strong>ความปลอดภัย → ตั้งค่าการตรวจสอบ → รายการคอมโพเนนต์ → รหัสยืนยัน (แก้ไข)</strong></li><li><strong>หมายเหตุ Google Cloud (2025–2027):</strong> Google ย้ายคีย์ Classic ทั้งหมดเข้า Google Cloud Console แล้ว โดยให้โควตาฟรี <strong>10,000 การตรวจสอบ/เดือน</strong> ต่อโปรเจกต์ หากเกินโควตาต้องผูกบัญชี Billing ใน Google Cloud</li>',
 	'admin_item' => 'รายการตรวจสอบ',
 	'admin_value' => 'สถานะ / ค่าปัจจุบัน',
 	'admin_action' => 'การดำเนินการ',
@@ -41,17 +41,19 @@ $scriptlang['cdc_recaptcha'] = [
 	'admin_row_keys' => 'คีย์การเชื่อมต่อ (Site Key / Secret Key)',
 	'admin_keys_configured' => 'ตั้งค่าครบแล้ว (Site Key: {sitekey} / Secret Key: {secretkey})',
 	'admin_keys_missing' => 'ยังไม่ได้กรอก Site Key หรือ Secret Key',
-	'admin_row_seccode' => 'ชนิดรหัสยืนยันหลักของระบบ (Seccode Type)',
+	'admin_row_seccode' => 'ประเภทของรหัสยืนยัน (Seccode Type)',
 	'admin_seccode_active' => 'เปิดใช้งาน Google reCAPTCHA v2 แล้ว (cdc_recaptcha:recaptcha)',
-	'admin_seccode_inactive' => 'ระบบกำลังใช้ชนิดอื่นอยู่ ({type}) — ยังไม่ได้เลือก Google reCAPTCHA v2',
-	'admin_row_scenes' => 'ฉากที่เปิดใช้รหัสยืนยัน (Seccheck Scenes)',
-	'admin_scenes_none' => 'ยังไม่ได้เปิดใช้งานในฉากใดเลย',
-	'admin_scenes_code_disabled' => 'ยังไม่ได้ติ๊กเปิดใช้ "รหัสยืนยัน (Seccode)" ในหน้าตั้งค่าป้องกันสแปม',
+	'admin_seccode_inactive' => 'ระบบกำลังใช้ประเภทอื่นอยู่ ({type}) — ยังไม่ได้เลือก Google reCAPTCHA v2',
+	'admin_row_scenes' => 'สถานการณ์ที่ใช้งาน (Seccheck Scenes)',
+	'admin_scenes_none' => 'ยังไม่ได้เลือกสถานการณ์ที่ใช้งานใดเลย',
+	'admin_scenes_code_disabled' => 'ยังไม่ได้ติ๊กเปิดใช้ "รหัสยืนยัน" ในรายการคอมโพเนนต์ (หน้าตั้งค่าการตรวจสอบ)',
+	'admin_scenes_status_off' => 'คำเตือนสำคัญ: ค่า seccodestatus เป็น 0 (ระบบจะข้ามการตรวจ Token ฝั่งเซิร์ฟเวอร์!) โปรดเข้าไปกด "ส่งข้อมูล" ที่หน้า ตั้งค่าประเภทของรหัสยืนยัน ซ้ำอีกครั้ง',
+	'admin_cache_outdated' => 'หมายเหตุ: แคช setting ยังไม่ตรงกับฐานข้อมูล โปรดกดอัปเดตแคช',
 	'admin_row_config' => 'การตั้งค่าการเชื่อมต่อและแสดงผล',
 	'admin_config_summary' => 'โดเมน: {domain} | ตรวจ Hostname: {verify_host} | Timeout: {timeout} วินาที | ธีม: {theme} | ขนาด: {size}',
-	'admin_link_plugin_config' => 'ไปหน้าตั้งค่าปลั๊กอิน',
-	'admin_link_seccode_type' => 'ตั้งค่าชนิดรหัสยืนยัน',
-	'admin_link_seccheck_scenes' => 'ตั้งค่าฉากยืนยันตัวตน',
+	'admin_link_plugin_config' => 'ตั้งค่าพารามิเตอร์ปลั๊กอิน',
+	'admin_link_seccode_type' => 'ตั้งค่าประเภทของรหัสยืนยัน',
+	'admin_link_seccheck_scenes' => 'ตั้งค่าการตรวจสอบ',
 	'admin_link_gcp_console' => 'เปิด Google Cloud reCAPTCHA Console',
 	'admin_on' => 'เปิด',
 	'admin_off' => 'ปิด',
@@ -87,8 +89,8 @@ $installlang['cdc_recaptcha'] = [
 	'description' => 'ปลั๊กอิน Google reCAPTCHA v2 มาตรฐาน Discuz! X5.0 รองรับ PC และ Mobile Touch อัตโนมัติ พร้อมโหมดมืดอัตโนมัติและตรวจสอบ Hostname',
 	'copyright' => 'popcorner (Maintained by Discuz! TH)',
 	'mod_admin_status' => 'ตรวจสอบสถานะ',
-	'intro' => 'ปลั๊กอินนี้เชื่อมต่อกับโมดูลรหัสยืนยันหลัก (SecCode) ของ Discuz! X5.0 โดยตรง กรุณากรอก Site Key และ Secret Key ในหน้าตั้งค่าปลั๊กอิน จากนั้นไปเปิดใช้งานที่ ระบบหลังบ้าน → ระบบป้องกันสแปม → ตั้งค่ารหัสยืนยัน',
-	'license' => "[b]ข้อควรทราบก่อนติดตั้ง:[/b] ปลั๊กอินนี้ใช้บริการ Google reCAPTCHA v2 ผ่าน Google Cloud Console ([url]https://console.cloud.google.com/security/recaptcha[/url]) ซึ่งมีโควตาฟรี 10,000 การตรวจสอบต่อเดือน\n\n[b]ขั้นตอนการตั้งค่า:[/b] 1) สร้างคีย์ประเภท v2 Checkbox ใน Google Cloud Console 2) นำ Site Key และ Secret Key มากรอกในหน้าตั้งค่าปลั๊กอิน 3) ไปที่ ระบบหลังบ้าน → ระบบป้องกันสแปม → ตั้งค่ารหัสยืนยัน → เลือก Google reCAPTCHA v2\n\n[b]เครดิตผู้พัฒนา (Credits):[/b]\n- Original Author: popcorner ([url]https://github.com/popcorner/discuz_recaptcha[/url])\n- X5.0 Maintainer: Discuz! TH ([url]https://github.com/jaideejung007/discuz_recaptcha[/url] | [url]https://www.discuzth.com[/url])\n\nCopyright 2019 popcorner\nCopyright 2027 Discuz! TH\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nNOTICE: Removing or modifying any content about the author will be regarded as \"remove attribution notices\" and is prohibited, including name, description and relevant URLs.",
+	'intro' => 'ปลั๊กอินนี้เชื่อมต่อกับโมดูลรหัสยืนยันหลัก (SecCode) ของ Discuz! X5.0 โดยตรง กรุณากรอก Site Key และ Secret Key ในหน้าตั้งค่าพารามิเตอร์ปลั๊กอิน จากนั้นไปเปิดใช้งานที่ ศูนย์ดูแลระบบ → ความปลอดภัย → ตั้งค่าการตรวจสอบ → รายการคอมโพเนนต์ → รหัสยืนยัน (แก้ไข)',
+	'license' => "[b]ข้อควรทราบก่อนติดตั้ง:[/b] ปลั๊กอินนี้ใช้บริการ Google reCAPTCHA v2 ผ่าน Google Cloud Console ([url]https://console.cloud.google.com/security/recaptcha[/url]) ซึ่งมีโควตาฟรี 10,000 การตรวจสอบต่อเดือน\n\n[b]ขั้นตอนการตั้งค่า:[/b] 1) สร้างคีย์ประเภท v2 Checkbox ใน Google Cloud Console 2) นำ Site Key และ Secret Key มากรอกในหน้าตั้งค่าพารามิเตอร์ปลั๊กอิน 3) ไปที่ ศูนย์ดูแลระบบ → ความปลอดภัย → ตั้งค่าการตรวจสอบ → รายการคอมโพเนนต์ → รหัสยืนยัน (แก้ไข) → เลือก Google reCAPTCHA v2\n\n[b]เครดิตผู้พัฒนา (Credits):[/b]\n- Original Author: popcorner ([url]https://github.com/popcorner/discuz_recaptcha[/url])\n- X5.0 Maintainer: Discuz! TH ([url]https://github.com/jaideejung007/discuz_recaptcha[/url] | [url]https://www.discuzth.com[/url])\n\nCopyright 2019 popcorner\nCopyright 2027 Discuz! TH\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nNOTICE: Removing or modifying any content about the author will be regarded as \"remove attribution notices\" and is prohibited, including name, description and relevant URLs.",
 
 	// ตัวแปรตั้งค่า (title <= 100 ตัวอักษร, description <= 255 ตัวอักษร)
 	'var_domain_title' => 'โดเมนเนมของบริการ API',

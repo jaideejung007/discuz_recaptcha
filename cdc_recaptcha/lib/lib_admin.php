@@ -11,10 +11,12 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.0
+ * @version 2.0.3
  */
 
 namespace cdc_recaptcha;
+
+use table_common_setting;
 
 if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 	exit('Access Denied');
@@ -37,9 +39,33 @@ class lib_admin {
 
 		$config = lib_config::getAll();
 		$isConfigured = lib_config::isConfigured($config);
-		$isActive = lib_config::isActiveSeccode();
 		$pid = intval($pluginid ?: $do);
 		$baseAction = 'plugins&operation=config&do='.$pid.'&identifier='.lib_config::PLUGIN_ID.'&pmod=admin';
+
+		// อ่านค่าตั้งค่าจริงจากฐานข้อมูล (ป้องกันแคชล้าสมัยในแท็บ AdminCP) และเทียบกับแคชระบบ
+		$dbSettings = table_common_setting::t()->fetch_all_setting(['seccodedata', 'secqaa', 'seccodestatus']);
+		$dbSeccodedata = isset($dbSettings['seccodedata']) ? dunserialize($dbSettings['seccodedata']) : null;
+		if(!is_array($dbSeccodedata)) {
+			$dbSeccodedata = is_array($_G['setting']['seccodedata'] ?? null) ? $_G['setting']['seccodedata'] : [];
+		}
+		$dbSecqaa = isset($dbSettings['secqaa']) ? dunserialize($dbSettings['secqaa']) : null;
+		if(!is_array($dbSecqaa)) {
+			$dbSecqaa = is_array($_G['setting']['secqaa'] ?? null) ? $_G['setting']['secqaa'] : [];
+		}
+		$dbSeccodeStatus = isset($dbSettings['seccodestatus'])
+			? intval($dbSettings['seccodestatus'])
+			: intval($_G['setting']['seccodestatus'] ?? 0);
+
+		$currentType = (string)($dbSeccodedata['type'] ?? '0');
+		$isActive = ($currentType === lib_config::SECCODE_TYPE);
+		$cacheType = (string)($_G['setting']['seccodedata']['type'] ?? '0');
+		$cacheAllowCode = !empty($_G['setting']['secqaa']['allowcode']);
+		$cacheSeccodeStatus = intval($_G['setting']['seccodestatus'] ?? 0);
+		$allowCode = !empty($dbSecqaa['allowcode']);
+		$statuses = is_array($dbSecqaa['statuses'] ?? null) ? $dbSecqaa['statuses'] : [];
+		$isCacheOutdated = ($cacheType !== $currentType)
+			|| ($cacheAllowCode !== $allowCode)
+			|| ($cacheSeccodeStatus !== $dbSeccodeStatus);
 
 		$testNotice = '';
 		if(submitcheck('testsubmit')) {
@@ -100,13 +126,18 @@ class lib_admin {
 			'<a href="'.ADMINSCRIPT.'?action=plugins&operation=config&do='.$pid.'" class="act">'.dhtmlspecialchars($plang['admin_link_plugin_config'] ?? 'Settings', ENT_QUOTES).'</a>',
 		]);
 
-		// แถวที่ 2: สถานะชนิดรหัสยืนยันหลัก
-		$currentType = (string)($_G['setting']['seccodedata']['type'] ?? '0');
+		// แถวที่ 2: สถานะประเภทของรหัสยืนยันหลัก
 		if($isActive) {
 			$seccodeStatus = self::renderBadge('ok', $plang['admin_status_ok'] ?? 'Ready').' '.dhtmlspecialchars($plang['admin_seccode_active'] ?? 'Active', ENT_QUOTES);
 		} else {
 			$inactiveText = str_replace('{type}', dhtmlspecialchars($currentType, ENT_QUOTES), $plang['admin_seccode_inactive'] ?? 'Inactive ({type})');
 			$seccodeStatus = self::renderBadge('warn', $plang['admin_status_warn'] ?? 'Action needed').' '.$inactiveText;
+		}
+		if($isCacheOutdated) {
+			$seccodeStatus .= '<div style="margin-top:4px;color:#9a6700;font-size:12px;">'
+				.dhtmlspecialchars($plang['admin_cache_outdated'] ?? 'Setting cache is outdated.', ENT_QUOTES)
+				.' <a href="'.ADMINSCRIPT.'?action=tools&operation=updatecache" class="act">'.dhtmlspecialchars(function_exists('cplang') ? (string)cplang('menu_tools_updatecaches') : 'Update Cache', ENT_QUOTES).'</a>'
+				.'</div>';
 		}
 		showtablerow('', ['class="td25"', '', 'class="td24"'], [
 			dhtmlspecialchars($plang['admin_row_seccode'] ?? 'Seccode Type', ENT_QUOTES),
@@ -114,13 +145,26 @@ class lib_admin {
 			'<a href="'.ADMINSCRIPT.'?action=setting&operation=seccheck_code" class="act">'.dhtmlspecialchars($plang['admin_link_seccode_type'] ?? 'Seccode Settings', ENT_QUOTES).'</a>',
 		]);
 
-		// แถวที่ 3: ฉากที่เปิดใช้งาน
-		$secqaa = $_G['setting']['secqaa'] ?? [];
-		$statuses = is_array($secqaa['statuses'] ?? null) ? $secqaa['statuses'] : [];
-		$allowCode = !empty($secqaa['allowcode']);
+		// แถวที่ 3: สถานการณ์ที่ใช้งานและสถานะ seccodestatus
 		if($allowCode && !empty($statuses)) {
-			$sceneList = implode(', ', array_map(static fn($s) => dhtmlspecialchars((string)$s, ENT_QUOTES), $statuses));
-			$sceneStatus = self::renderBadge('ok', $plang['admin_status_ok'] ?? 'Ready').' '.$sceneList;
+			$sceneNames = [];
+			foreach($statuses as $scene) {
+				$sceneStr = (string)$scene;
+				$sceneKey = 'setting_sec_seccode_status_'.$sceneStr;
+				$translated = function_exists('cplang') ? (string)cplang($sceneKey) : $sceneKey;
+				if($translated !== '' && $translated !== $sceneKey) {
+					$sceneNames[] = dhtmlspecialchars($translated, ENT_QUOTES).' ('.dhtmlspecialchars($sceneStr, ENT_QUOTES).')';
+				} else {
+					$sceneNames[] = dhtmlspecialchars($sceneStr, ENT_QUOTES);
+				}
+			}
+			$sceneList = implode(', ', $sceneNames);
+			if(!$dbSeccodeStatus) {
+				$sceneStatus = self::renderBadge('err', $plang['admin_status_err'] ?? 'Error').' '.$sceneList
+					.'<div style="margin-top:4px;color:#b42318;font-size:12px;">'.dhtmlspecialchars($plang['admin_scenes_status_off'] ?? 'seccodestatus is 0', ENT_QUOTES).'</div>';
+			} else {
+				$sceneStatus = self::renderBadge('ok', $plang['admin_status_ok'] ?? 'Ready').' '.$sceneList;
+			}
 		} elseif(!$allowCode) {
 			$sceneStatus = self::renderBadge('warn', $plang['admin_status_warn'] ?? 'Disabled').' '.dhtmlspecialchars($plang['admin_scenes_code_disabled'] ?? 'Seccode disabled', ENT_QUOTES);
 		} else {

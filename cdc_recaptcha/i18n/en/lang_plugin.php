@@ -11,7 +11,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.0
+ * @version 2.0.3
  */
 
 if(!defined('IN_DISCUZ')) {
@@ -31,7 +31,7 @@ $scriptlang['cdc_recaptcha'] = [
 
 	// AdminCP Status & Connectivity Test
 	'admin_title_status' => 'Google reCAPTCHA Plugin Status',
-	'admin_tips' => '<li>This plugin integrates directly into the native Discuz! X5.0 SecCode system, supporting both PC and Mobile Touch automatically.</li><li>After saving your Site Key and Secret Key, select <strong>Google reCAPTCHA v2</strong> under <strong>Anti-Spam → Verification Settings</strong>.</li><li><strong>Google Cloud Notice (2025–2027):</strong> Google has migrated all Classic keys to Google Cloud Console with a free allowance of <strong>10,000 assessments/month</strong> per project. Higher traffic requires a linked Google Cloud Billing account.</li>',
+	'admin_tips' => '<li>This plugin integrates directly into the native Discuz! X5.0 SecCode system, supporting both PC and Mobile Touch automatically.</li><li>After saving your Site Key and Secret Key, select <strong>Google reCAPTCHA v2</strong> under <strong>Security → Verification Settings → Component List → Seccode (Edit)</strong>.</li><li><strong>Google Cloud Notice (2025–2027):</strong> Google has migrated all Classic keys to Google Cloud Console with a free allowance of <strong>10,000 assessments/month</strong> per project. Higher traffic requires a linked Google Cloud Billing account.</li>',
 	'admin_item' => 'Check Item',
 	'admin_value' => 'Current Status / Value',
 	'admin_action' => 'Action',
@@ -41,17 +41,19 @@ $scriptlang['cdc_recaptcha'] = [
 	'admin_row_keys' => 'API Keys (Site Key / Secret Key)',
 	'admin_keys_configured' => 'Configured (Site Key: {sitekey} / Secret Key: {secretkey})',
 	'admin_keys_missing' => 'Site Key or Secret Key is missing',
-	'admin_row_seccode' => 'Active System Seccode Type',
+	'admin_row_seccode' => 'Seccode Type',
 	'admin_seccode_active' => 'Google reCAPTCHA v2 is active (cdc_recaptcha:recaptcha)',
 	'admin_seccode_inactive' => 'System is using another type ({type}) — Google reCAPTCHA v2 is not selected yet',
-	'admin_row_scenes' => 'Enabled Seccheck Scenes',
-	'admin_scenes_none' => 'No verification scenes enabled',
-	'admin_scenes_code_disabled' => 'Seccode checkbox is not enabled in Anti-Spam Verification Settings',
+	'admin_row_scenes' => 'Active Scenarios (Seccheck Scenes)',
+	'admin_scenes_none' => 'No active scenarios selected',
+	'admin_scenes_code_disabled' => 'Seccode checkbox is not enabled under Component List (Verification Settings)',
+	'admin_scenes_status_off' => 'Critical warning: seccodestatus is 0 (server-side token verification will be bypassed!). Please open Configure Seccode Type and click Submit again.',
+	'admin_cache_outdated' => 'Notice: setting cache is out of sync with the database. Please run Update Cache.',
 	'admin_row_config' => 'Active Connection & Display Settings',
 	'admin_config_summary' => 'Domain: {domain} | Verify Hostname: {verify_host} | Timeout: {timeout}s | Theme: {theme} | Size: {size}',
-	'admin_link_plugin_config' => 'Plugin Settings',
+	'admin_link_plugin_config' => 'Plugin Parameters',
 	'admin_link_seccode_type' => 'Configure Seccode Type',
-	'admin_link_seccheck_scenes' => 'Configure Verification Scenes',
+	'admin_link_seccheck_scenes' => 'Verification Settings',
 	'admin_link_gcp_console' => 'Open Google Cloud reCAPTCHA Console',
 	'admin_on' => 'Enabled',
 	'admin_off' => 'Disabled',
@@ -87,8 +89,8 @@ $installlang['cdc_recaptcha'] = [
 	'description' => 'Discuz! X5.0 native Google reCAPTCHA v2 plugin with PC and Mobile Touch support, Auto Dark Mode, and Hostname Verification.',
 	'copyright' => 'popcorner (Maintained by Discuz! TH)',
 	'mod_admin_status' => 'Status & Test',
-	'intro' => 'This plugin hooks directly into the Discuz! X5.0 native SecCode module. Enter your Site Key and Secret Key in Plugin Settings, then select Google reCAPTCHA v2 under AdminCP → Anti-Spam → Verification Settings.',
-	'license' => "[b]Notice before installing:[/b] This plugin uses Google reCAPTCHA v2 via Google Cloud Console ([url]https://console.cloud.google.com/security/recaptcha[/url]), which includes a free tier of 10,000 assessments per month.\n\n[b]Setup Steps:[/b] 1) Create a v2 Checkbox key pair in Google Cloud Console. 2) Paste your Site Key and Secret Key in Plugin Settings. 3) Go to AdminCP → Anti-Spam → Verification Settings → select Google reCAPTCHA v2.\n\n[b]Credits:[/b]\n- Original Author: popcorner ([url]https://github.com/popcorner/discuz_recaptcha[/url])\n- X5.0 Maintainer: Discuz! TH ([url]https://github.com/jaideejung007/discuz_recaptcha[/url] | [url]https://www.discuzth.com[/url])\n\nCopyright 2019 popcorner\nCopyright 2027 Discuz! TH\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nNOTICE: Removing or modifying any content about the author will be regarded as \"remove attribution notices\" and is prohibited, including name, description and relevant URLs.",
+	'intro' => 'This plugin hooks directly into the Discuz! X5.0 native SecCode module. Enter your Site Key and Secret Key in Plugin Parameters, then select Google reCAPTCHA v2 under AdminCP → Security → Verification Settings → Component List → Seccode (Edit).',
+	'license' => "[b]Notice before installing:[/b] This plugin uses Google reCAPTCHA v2 via Google Cloud Console ([url]https://console.cloud.google.com/security/recaptcha[/url]), which includes a free tier of 10,000 assessments per month.\n\n[b]Setup Steps:[/b] 1) Create a v2 Checkbox key pair in Google Cloud Console. 2) Paste your Site Key and Secret Key in Plugin Parameters. 3) Go to AdminCP → Security → Verification Settings → Component List → Seccode (Edit) → select Google reCAPTCHA v2.\n\n[b]Credits:[/b]\n- Original Author: popcorner ([url]https://github.com/popcorner/discuz_recaptcha[/url])\n- X5.0 Maintainer: Discuz! TH ([url]https://github.com/jaideejung007/discuz_recaptcha[/url] | [url]https://www.discuzth.com[/url])\n\nCopyright 2019 popcorner\nCopyright 2027 Discuz! TH\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nNOTICE: Removing or modifying any content about the author will be regarded as \"remove attribution notices\" and is prohibited, including name, description and relevant URLs.",
 
 	// Plugin Variables (title <= 100 chars, description <= 255 chars)
 	'var_domain_title' => 'API Service Domain',

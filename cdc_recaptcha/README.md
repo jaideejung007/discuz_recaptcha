@@ -1,6 +1,6 @@
 # 🛡️ รหัสยืนยัน Google reCAPTCHA สำหรับ Discuz! X5.0 (`cdc_recaptcha`)
 
-![Version](https://img.shields.io/badge/version-v2.0.2-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.0.3-blue.svg)
 ![Discuz](https://img.shields.io/badge/Discuz!-X5.0-orange.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.0_--_8.3-777BB4.svg)
 ![i18n](https://img.shields.io/badge/i18n-TH_%7C_EN-10B981.svg)
@@ -31,10 +31,11 @@
 
 ```text
 cdc_recaptcha/
-├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.2)
+├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.3)
 ├── index.htm                             # ไฟล์ว่าง 1 byte ป้องกัน Directory Listing (ครบทุกโฟลเดอร์ย่อย)
 ├── install.php                           # สคริปต์ติดตั้ง X5.0 (ตรวจ PHP 8.0+ & อัปเดตแคช)
 ├── upgrade.php                           # สคริปต์อัปเกรดแบบ Versioned ($fromversion + version_compare)
+├── disable.php                           # สคริปต์ปิดใช้งาน (คืนค่า seccodedata['type']=0 ป้องกันผู้ใช้ถูกล็อก)
 ├── uninstall.php                         # สคริปต์ถอนการติดตั้ง (คืนค่า seccodedata['type']=0 & ล้างแคชเก่า)
 ├── hook.class.php                        # Thin Hook Class (PC type:11 & Mobile type:28)
 ├── admin.inc.php                         # Thin Entry Point หน้าตรวจสอบสถานะและทดสอบการเชื่อมต่อ AdminCP
@@ -92,7 +93,7 @@ cdc_recaptcha/
 4. **กรณีอัปเกรดจาก v1.x:** คลิก **อัปเกรด (Upgrade)** ใน AdminCP (ระบบจะเก็บ Site Key / Secret Key เดิมไว้ให้ และล้างไฟล์แคชเก่าใน `data/cache/` อัตโนมัติ)
 5. ขอรับคีย์ประเภท **v2 Checkbox** ที่ [Google Cloud Console — reCAPTCHA](https://console.cloud.google.com/security/recaptcha) แล้วนำ **Site Key** และ **Secret Key** มากรอกในหน้าตั้งค่าปลั๊กอิน
 6. ไปที่แท็บ **ตรวจสอบสถานะ (Status & Test)** ของปลั๊กอินเพื่อกด **ทดสอบการเชื่อมต่อตอนนี้** ยืนยันว่าเซิร์ฟเวอร์ติดต่อ Google API และ Secret Key ถูกต้อง
-7. ไปที่ **AdminCP → ระบบป้องกันสแปม (Anti-Spam) → ตั้งค่ารหัสยืนยัน (Verification Settings)** เลือกเปิดใช้งานฉากที่ต้องการ และเลือกชนิดรหัสยืนยันเป็น **Google reCAPTCHA v2**
+7. ไปที่ **AdminCP → ความปลอดภัย → ตั้งค่าการตรวจสอบ** เลือก **สถานการณ์ที่ใช้งาน** และติ๊กเปิด **รหัสยืนยัน** ใน **รายการคอมโพเนนต์** จากนั้นกด **แก้ไข** เพื่อเลือก **ประเภทของรหัสยืนยัน** เป็น **Google reCAPTCHA v2** แล้วกด **ส่งข้อมูล** (เพื่อให้ระบบบันทึก `seccodestatus = 1` ครบถ้วน)
 
 ### 3.3 การตั้งค่าปลั๊กอินใน AdminCP (20 ตัวแปร)
 
@@ -131,7 +132,7 @@ cdc_recaptcha/
 * ตรวจสอบ Token ฝั่งเซิร์ฟเวอร์แบบ Fail-Closed พร้อมตรวจรูปแบบเบื้องต้นในจังหวะ `$verifyonly` เพื่อไม่ให้ AJAX pre-check เผา Token แบบใช้ครั้งเดียวทิ้งก่อนส่งฟอร์มจริง
 
 ### 4.2 ฝั่งผู้ดูแลระบบ (AdminCP — `admin.inc.php`)
-* แท็บ **ตรวจสอบสถานะ (Status & Test)** สำหรับผู้ดูแลระบบ (`adminid: 1`, Guard `IN_DISCUZ` + `IN_ADMINCP`) แสดงสถานะคีย์ (แบบ Mask ปิดบังบางส่วน), สถานะชนิดรหัสยืนยันหลักพร้อมลิงก์ลัด, ฉากที่เปิดใช้งาน, สรุปค่าการตั้งค่า และปุ่ม **ทดสอบการเชื่อมต่อ Google `siteverify` API** ที่วัดค่า Latency (ms) และยืนยันความถูกต้องของ Secret Key แบบ Real-Time
+* แท็บ **ตรวจสอบสถานะ (Status & Test)** สำหรับผู้ดูแลระบบ (`adminid: 1`, Guard `IN_DISCUZ` + `IN_ADMINCP`) แสดงสถานะคีย์ (แบบ Mask ปิดบังบางส่วน), สถานะประเภทของรหัสยืนยันหลักพร้อมลิงก์ลัด, สถานการณ์ที่ใช้งาน (อ่านตรงจากฐานข้อมูลพร้อมเตือนหากพบ `seccodestatus = 0` หรือแคช `setting` ล้าสมัย), สรุปค่าการตั้งค่า และปุ่ม **ทดสอบการเชื่อมต่อ Google `siteverify` API** ที่วัดค่า Latency (ms) และยืนยันความถูกต้องของ Secret Key แบบ Real-Time
 
 ---
 
@@ -142,7 +143,7 @@ cdc_recaptcha/
   * **Entry Guards & CSRF:** ตรวจ `IN_DISCUZ` ทุกไฟล์ PHP, ตรวจ `IN_ADMINCP` + `submitcheck('testsubmit')` ในหน้า AdminCP และใช้ค่าคงที่ `ADMINSCRIPT`
   * **XSS Prevention:** กรอง `helplink` ด้วย Protocol Whitelist (บล็อก `javascript:`, `data:`, `vbscript:`), ส่ง Config เข้า JS ผ่าน `json_encode(..., JSON_HEX_*)` + `dhtmlspecialchars(..., ENT_QUOTES)`, แสดงข้อความผู้ใช้ใน DOM ด้วย `.textContent` เสมอ
   * **Token Security:** ใช้ `filesock::open()` ส่งคำขอ HTTPS POST พร้อมกำหนด Timeout, รองรับ `$verifyonly` ไม่เผา Token และตรวจสอบ `hostname` ป้องกัน Token Replay ข้ามโดเมน
-  * **Safe Uninstall & Directory Guards:** คืนค่า `seccodedata['type']` กลับเป็น `0` อัตโนมัติเมื่อถอนการติดตั้ง และวาง `index.htm` (1 byte) ป้องกัน Directory Listing ครบทุกโฟลเดอร์ย่อย
+  * **Safe Disable/Uninstall & Directory Guards:** คืนค่า `seccodedata['type']` กลับเป็น `0` อัตโนมัติทั้งเมื่อปิดใช้งาน (`disable.php`) และถอนการติดตั้ง (`uninstall.php`) เพื่อป้องกันการล็อกผู้ใช้ และวาง `index.htm` (1 byte) ป้องกัน Directory Listing ครบทุกโฟลเดอร์ย่อย
 
 ---
 
@@ -182,6 +183,7 @@ node --check "source/plugin/cdc_recaptcha/static/recaptcha.js"
 
 > ดูรายละเอียดการเปลี่ยนแปลงทั้งหมดแบบเต็มได้ที่ **[CHANGELOG.md](CHANGELOG.md)**
 
+* **v2.0.3 (2027-01-01):** เพิ่ม `disable.php` ป้องกันล็อกผู้ใช้เมื่อปิดใช้งานปลั๊กอิน, อ่านสถานะตรงจากฐานข้อมูลพร้อมตรวจจับกับดัก `seccodestatus = 0`/แคชล้าสมัย, ปรับข้อความหน้า AdminCP ให้ตรง Discuz! X5.0 ภาษาไทย และปรับ `bindAutoRefresh()` ไม่ให้ล้างกล่องเปล่า
 * **v2.0.2 (2027-01-01):** ลบแถบ Scrollbar แนวตั้งข้างกล่อง reCAPTCHA ในทุกเทมเพลต (`default`, `discuz_theme_n7`, `dzth_carbon_next`) และปรับโหมด `theme = auto` ให้ตรวจความสว่างพื้นหลังหน้าเว็บจริงก่อน Fallback ไปยังโหมดมืดของ OS
 * **v2.0.1 (2027-01-01):** แก้ไขบั๊กกล่อง reCAPTCHA ถูกตัดซ่อนโดย `.comiis_login_sec`/`.dzth_login_sec` และแก้แถว "รหัสยืนยัน:" ชิดซ้ายไม่ตรงแนว `.rfm` บนหน้า Login/Register พร้อมป้องกัน Event Bubbling ใน Fastpost
 * **v2.0.0 (2027-01-01):** Refactor เต็มรูปแบบสู่มาตรฐาน Discuz! X5.0 (MitFrame / PHP 8.0–8.3), Manifest JSON, Namespace `lib/*`, Native Mobile Touch, Auto-Dark Mode, Hostname Verification, AdminCP Status & Connectivity Test, Provider-Adapter Blueprint และ i18n TH/EN ครบ 100%

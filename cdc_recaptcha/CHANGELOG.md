@@ -1,5 +1,18 @@
 # CHANGELOG - Google reCAPTCHA for Discuz! X5.0 (`cdc_recaptcha`)
 
+## v2.0.3 (2027-01-01)
+
+🆙 v2.0.3: ปิดความเสี่ยง Lockout ตอนปิดใช้งานปลั๊กอิน, เพิ่มตัวตรวจจับ `seccodestatus = 0` และปรับข้อความหน้า AdminCP ให้ตรง Discuz! X5.0 ภาษาไทย
+Description:
+- 🔒 [Security] เพิ่มสคริปต์ `disable.php` (`disablefile`) เพื่อคืนค่า `seccodedata['type']` กลับเป็น `0` อัตโนมัติเมื่อแอดมินกดปิดใช้งานปลั๊กอิน ป้องกันผู้ใช้ถูกล็อกออกจากระบบ Login/Register/Post
+- ✨ [Feature] อัปเกรด `lib/lib_admin.php` ให้อ่านค่า `seccodedata`, `secqaa` และ `seccodestatus` แบบ Real-Time จากฐานข้อมูล (`table_common_setting`) พร้อมแจ้งเตือนทันทีหากพบกับดัก `seccodestatus = 0` (ซึ่งทำให้ระบบข้ามการตรวจ Token ฝั่งเซิร์ฟเวอร์) หรือแคช `setting` ล้าสมัย และแสดงชื่อสถานการณ์เป็นภาษาไทยของระบบผ่าน `cplang()`
+- 📝 [UI/UX] ปรับข้อความภาษาไทย/อังกฤษในหน้าตรวจสอบสถานะและคำแนะนำ (`i18n/th`, `i18n/en`) ให้ตรงศัพท์ Discuz! X5.0 ภาษาไทย (`ตั้งค่าประเภทของรหัสยืนยัน`, `ตั้งค่าการตรวจสอบ`, `สถานการณ์ที่ใช้งาน`, `ความปลอดภัย → ตั้งค่าการตรวจสอบ → รายการคอมโพเนนต์ → รหัสยืนยัน`)
+- 🎨 [UI/UX] ปรับ `bindAutoRefresh()` ใน `static/recaptcha.js` ให้รีเซ็ตวิดเจ็ตหลังส่งฟอร์มเฉพาะเมื่อผู้ใช้ติ๊กยืนยันไปแล้ว (`seccodeverify` ไม่ว่าง) เพื่อไม่ล้างกล่องเปล่ากรณีฟอร์มไม่ผ่านการตรวจสอบเบื้องต้น
+- 📝 [UI/UX] อัปเดตเอกสาร `CHANGELOG.md`, `README.md` และ `AGENTS.md` ให้สอดคล้องกับรุ่น `v2.0.3`
+- 🔖 [Version] อัปเดตเลขเวอร์ชันเป็น `v2.0.3` ใน `discuz_plugin_cdc_recaptcha.json`, `disable.php`, `lib/lib_admin.php`, `lib/lib_config.php`, `seccode/seccode_recaptcha.php`, `static/recaptcha.js` และ `i18n/*/lang_plugin.php`
+
+---
+
 ## v2.0.2 (2027-01-01)
 
 🆙 v2.0.2: ลบแถบ Scrollbar ข้างกล่อง reCAPTCHA ทุกเทมเพลต และปรับปรุงการตรวจจับโหมดมืด/สว่างอัตโนมัติตามสีพื้นหลังหน้าเว็บจริง

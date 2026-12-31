@@ -10,7 +10,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.2
+ * @version 2.0.3
  */
 
 (function (window, document) {
@@ -228,6 +228,10 @@
 		form.setAttribute(boundAttr, '1');
 
 		var scheduleReset = function () {
+			var currentVerify = document.getElementById('seccodeverify_' + idhash);
+			if (!currentVerify || currentVerify.value === '') {
+				return;
+			}
 			window.setTimeout(function () {
 				window.dzthRecaptcha.reset(idhash);
 			}, state.config.refdelay || 2000);
