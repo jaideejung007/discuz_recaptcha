@@ -10,7 +10,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.3
+ * @version 2.0.4
  */
 
 (function (window, document) {
@@ -201,11 +201,20 @@
 		state.noticeEl.style.display = '';
 	}
 
+	function setCheckState(idhash, passed) {
+		var checkEl = document.getElementById('checkseccodeverify_' + idhash);
+		if (!checkEl) {
+			return;
+		}
+		checkEl.innerHTML = passed ? '<i class="fico-check_right fic4 fc-v fnmr vm"></i>' : '';
+	}
+
 	function clearVerifyValue(idhash) {
 		var verifyEl = document.getElementById('seccodeverify_' + idhash);
 		if (verifyEl) {
 			verifyEl.value = '';
 		}
+		setCheckState(idhash, false);
 	}
 
 	function bindAutoRefresh(idhash) {
@@ -329,7 +338,7 @@
 		var labelId = 'dzth_rc_label_' + idhash;
 		var tailPart = sectplcode[2] === '<br />' ? '' : sectplcode[2];
 		var slotHtml = sectplcode[0]
-			+ '<span id="' + labelId + '"></span>'
+			+ '<span id="' + labelId + '" class="dzth-cap-label"></span>'
 			+ sectplcode[1]
 			+ '<input name="seccodehash" type="hidden" value="' + idhash + '" />'
 			+ '<input name="seccodemodid" type="hidden" value="' + modid + '" />'
@@ -378,6 +387,7 @@
 					if (verifyEl) {
 						verifyEl.value = token || '';
 					}
+					setCheckState(idhash, Boolean(token));
 					setNotice(idhash, '');
 				},
 				onExpired: function () {

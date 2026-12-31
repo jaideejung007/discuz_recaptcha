@@ -10,7 +10,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.2
+ * @version 2.0.4
  */
 
 .dzth-cap-host--mobile {
@@ -19,11 +19,19 @@
 }
 
 .dzth-cap-check {
-	display: none;
+	display: none !important;
+}
+
+.dzth-cap-host > .dzth-cap-label {
+	display: inline-block;
+	vertical-align: top;
+	margin-right: 8px;
+	padding-top: 4px;
 }
 
 .dzth-cap-slot {
 	display: inline-block;
+	vertical-align: top;
 	max-width: 100%;
 }
 
@@ -37,6 +45,7 @@
 	bottom: auto !important;
 	left: auto !important;
 	display: inline-block !important;
+	vertical-align: top !important;
 	width: auto !important;
 	max-width: 100% !important;
 	height: auto !important;

@@ -1,6 +1,6 @@
 # 🛡️ รหัสยืนยัน Google reCAPTCHA สำหรับ Discuz! X5.0 (`cdc_recaptcha`)
 
-![Version](https://img.shields.io/badge/version-v2.0.3-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.0.4-blue.svg)
 ![Discuz](https://img.shields.io/badge/Discuz!-X5.0-orange.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.0_--_8.3-777BB4.svg)
 ![i18n](https://img.shields.io/badge/i18n-TH_%7C_EN-10B981.svg)
@@ -31,7 +31,7 @@
 
 ```text
 cdc_recaptcha/
-├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.3)
+├── discuz_plugin_cdc_recaptcha.json      # ไฟล์ Manifest มาตรฐาน Discuz! X5.0 (Version 2.0.4)
 ├── index.htm                             # ไฟล์ว่าง 1 byte ป้องกัน Directory Listing (ครบทุกโฟลเดอร์ย่อย)
 ├── install.php                           # สคริปต์ติดตั้ง X5.0 (ตรวจ PHP 8.0+ & อัปเดตแคช)
 ├── upgrade.php                           # สคริปต์อัปเกรดแบบ Versioned ($fromversion + version_compare)
@@ -183,6 +183,7 @@ node --check "source/plugin/cdc_recaptcha/static/recaptcha.js"
 
 > ดูรายละเอียดการเปลี่ยนแปลงทั้งหมดแบบเต็มได้ที่ **[CHANGELOG.md](CHANGELOG.md)**
 
+* **v2.0.4 (2027-01-01):** แก้ไขบั๊ก `forum_post.js` ในหน้าตั้งกระทู้ใหม่และตอบกระทู้เต็มหน้าแจ้งรหัสยืนยันไม่ถูกต้องด้วยการซิงก์ `check_right` บน `checkseccodeverify_{idhash}` พร้อมจัดป้าย "รหัสยืนยัน" ให้ชิดด้านบนตรงแนวกล่อง reCAPTCHA
 * **v2.0.3 (2027-01-01):** เพิ่ม `disable.php` ป้องกันล็อกผู้ใช้เมื่อปิดใช้งานปลั๊กอิน, อ่านสถานะตรงจากฐานข้อมูลพร้อมตรวจจับกับดัก `seccodestatus = 0`/แคชล้าสมัย, ปรับข้อความหน้า AdminCP ให้ตรง Discuz! X5.0 ภาษาไทย และปรับ `bindAutoRefresh()` ไม่ให้ล้างกล่องเปล่า
 * **v2.0.2 (2027-01-01):** ลบแถบ Scrollbar แนวตั้งข้างกล่อง reCAPTCHA ในทุกเทมเพลต (`default`, `discuz_theme_n7`, `dzth_carbon_next`) และปรับโหมด `theme = auto` ให้ตรวจความสว่างพื้นหลังหน้าเว็บจริงก่อน Fallback ไปยังโหมดมืดของ OS
 * **v2.0.1 (2027-01-01):** แก้ไขบั๊กกล่อง reCAPTCHA ถูกตัดซ่อนโดย `.comiis_login_sec`/`.dzth_login_sec` และแก้แถว "รหัสยืนยัน:" ชิดซ้ายไม่ตรงแนว `.rfm` บนหน้า Login/Register พร้อมป้องกัน Event Bubbling ใน Fastpost

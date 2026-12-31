@@ -1,5 +1,16 @@
 # CHANGELOG - Google reCAPTCHA for Discuz! X5.0 (`cdc_recaptcha`)
 
+## v2.0.4 (2027-01-01)
+
+🆙 v2.0.4: แก้ไขบั๊กหน้าตั้งกระทู้และตอบกระทู้เต็มหน้า (`forum_post.js`) แจ้งรหัสยืนยันไม่ถูกต้องแม้ติ๊ก reCAPTCHA แล้ว และจัดแนวป้าย "รหัสยืนยัน" ให้ชิดด้านบน
+Description:
+- 🐛 [Bug Fix] เพิ่ม `setCheckState()` ใน `static/recaptcha.js` เพื่อซิงก์เครื่องหมาย `check_right` ภายใน `<span id="checkseccodeverify_{idhash}">` เมื่อผู้ใช้ติ๊ก reCAPTCHA ผ่าน (`onSuccess`) และล้างออกอัตโนมัติเมื่อ Token หมดอายุ/Error/Reset ทำให้ `validate()` ของ `static/js/forum_post.js` ในหน้าตั้งกระทู้ใหม่ (`action=newthread`) และหน้าตอบกระทู้เต็มหน้า (`action=reply`) ส่งฟอร์มได้สมบูรณ์โดยไม่กระทบการตรวจ Token จริงฝั่งเซิร์ฟเวอร์
+- 🎨 [UI/UX] ซ่อน `.dzth-cap-check` ด้วย `display: none !important;` พร้อมกำหนด `vertical-align: top;` ให้ `.dzth-cap-slot` และจัดแนว `.dzth-cap-host > .dzth-cap-label` ให้ป้าย "รหัสยืนยัน" ในหน้าตั้งกระทู้/ตอบกระทู้ชิดด้านบนตรงแนวกับกล่อง reCAPTCHA
+- 📝 [UI/UX] อัปเดตเอกสาร `CHANGELOG.md`, `README.md` และ `AGENTS.md` ให้สอดคล้องกับรุ่น `v2.0.4`
+- 🔖 [Version] อัปเดตเลขเวอร์ชันเป็น `v2.0.4` ใน `discuz_plugin_cdc_recaptcha.json`, `lib/lib_config.php`, `seccode/seccode_recaptcha.php`, `static/recaptcha.js` และ `static/recaptcha.css`
+
+---
+
 ## v2.0.3 (2027-01-01)
 
 🆙 v2.0.3: ปิดความเสี่ยง Lockout ตอนปิดใช้งานปลั๊กอิน, เพิ่มตัวตรวจจับ `seccodestatus = 0` และปรับข้อความหน้า AdminCP ให้ตรง Discuz! X5.0 ภาษาไทย
