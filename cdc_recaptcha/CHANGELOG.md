@@ -1,0 +1,26 @@
+# CHANGELOG - Google reCAPTCHA for Discuz! X5.0 (`cdc_recaptcha`)
+
+## v2.0.0 (2027-01-01)
+
+🆙 v2.0.0: ปรับโครงสร้างปลั๊กอิน `cdc_recaptcha` เต็มรูปแบบสู่มาตรฐาน Discuz! X5.0 (MitFrame / PHP 8.0–8.3) พร้อมสถาปัตยกรรม Provider-Adapter
+Description:
+- 🚚 [UI/UX] เปลี่ยนไฟล์ Manifest เป็น `discuz_plugin_cdc_recaptcha.json` (`"Version": "X5.0"`), ลบไฟล์ `.xml` เดิมตามกฎ `LANG-04`, แยก Business Logic เป็นคลาส Namespace `cdc_recaptcha\lib_*` (`lib_config`, `lib_provider`, `lib_seccode`, `lib_hook`, `lib_admin`), ทำ Entry Point เป็น Thin Controller และวาง `index.htm` (1 byte) ครบทุกโฟลเดอร์ย่อย
+- ✨ [Feature] รองรับ Discuz! X5.0 Mobile Touch (`IN_MOBILE == 2`) แบบ Native ผ่าน `update_mobile.php` ครบทุกฉากยืนยันตัวตน (Login, Register, Post, Reply, Fastpost, Card และ Custom `seccheck`), เพิ่มโหมด Auto-Dark (`theme = auto`), Auto-Size (`size = auto`), ตรวจสอบ `hostname` (`verify_hostname`), กำหนด `timeout`, ปุ่มรีเฟรชทั้ง PC/Mobile และแท็บ AdminCP **ตรวจสอบสถานะและทดสอบการเชื่อมต่อ API** (`admin.inc.php`)
+- ✨ [Feature] ออกแบบสถาปัตยกรรม **Provider-Adapter** (`lib/lib_provider.php` + ออบเจกต์ `PROVIDER` ใน `static/recaptcha.js`) เพื่อใช้เป็นแม่แบบสำหรับต่อยอดเป็นปลั๊กอิน **Cloudflare Turnstile** ได้ทันที
+- ✨ [Feature] เพิ่มสคริปต์ Lifecycle ครบชุด (`install.php`, `upgrade.php` แยกบล็อกด้วย `$fromversion` + `version_compare()`, `uninstall.php` คืนค่า `seccodedata['type']` กลับเป็น `0` อัตโนมัติเมื่อถอนการติดตั้ง)
+- 🐛 [Bug Fix] แก้บั๊ก PHP 8.3 Crash จาก `json_decode($resp, true)['success']`, แก้บั๊กหลายวิดเจ็ตชนกันจาก `id="recptc"` ซ้ำด้วย Explicit `grecaptcha.render()`, คงฟิลด์ `seccodemodid` ของ X5.0, ป้องกัน PHP 8.3 Warning ใน `plugins/config.php` จากคีย์ `seccode` เก่าใน `__modules` และถอดโดเมน/ฟีเจอร์ที่เลิกใช้ (`recaptcha.google.cn`, `BROWSER.ie < 10`)
+- 🎨 [UI/UX] สร้าง BEM CSS (`static/recaptcha.css`, พรีฟิกซ์ `.dzth-cap*`) โหลดผ่าน `template/hook_style.htm` และ `template/touch/hook_style.htm` รองรับ `template/default`, `discuz_theme_n7` (Light/Dark), `dzth_carbon_next` (Light/Dark) และ Mobile Touch พร้อม CSS Spinner บริสุทธิ์
+- 🔒 [Security] อุดช่องโหว่ XSS ใน `helplink` (Protocol Whitelist), `errormsg` (บังคับ Plain Text `.textContent`) และ `pubkey`/`helpcont` (`json_encode` + `dhtmlspecialchars`), เพิ่ม Entry Guard ครบทุกไฟล์ PHP, ใช้ `filesock::open()` แทนการเรียกภายนอกแบบเก่า, ตรวจ `$verifyonly` เพื่อไม่เผา Token แบบใช้ครั้งเดียวตอน AJAX pre-check และตรวจ CSRF `submitcheck()` ใน AdminCP
+- ⚡ [Performance] ยกเลิกการเขียนไฟล์ JS ลง `data/cache/` (`cache/cache_conf.php`) และลบ Hook `cache.class.php` ที่ทำงานทุก Request เปลี่ยนมาใช้ Static Vanilla JS (`static/recaptcha.js`, Zero jQuery) โหลดสคริปต์ Google `api.js` เพียงครั้งเดียวต่อหน้า และโหลด CSS เฉพาะเมื่อเปิดใช้ `cdc_recaptcha:recaptcha` เท่านั้น
+- 📝 [UI/UX] เพิ่มระบบหลายภาษา X5.0 i18n ครบทั้ง `th` และ `en` (`lang_plugin.php` + `lang_js.php`) 100% Parity ปลอด `LANG-05`, คงเครดิตผู้พัฒนาเดิม `popcorner` ภายใต้ Apache License 2.0 พร้อมระบุผู้ดูแลต่อ `Discuz! TH` และจัดทำเอกสาร `AGENTS.md`, `README.md`, `CHANGELOG.md` ครบถ้วน
+- 🔖 [Version] อัปเดตเลขเวอร์ชันเป็น `v2.0.0` ใน `discuz_plugin_cdc_recaptcha.json`, ทุกไฟล์ PHP/JS/CSS, `README.md`, `CHANGELOG.md` และ `AGENTS.md`
+
+---
+
+## v1.1.3 (2020-01-11 — Upstream by `popcorner`)
+
+🆙 v1.1.3: เวอร์ชันต้นน้ำล่าสุดจากผู้พัฒนาเดิม `popcorner` สำหรับ Discuz! X3.x
+Description:
+- ✨ [Feature] เชื่อมต่อ Google reCAPTCHA v2 Checkbox เข้ากับระบบ SecCode ของ Discuz! X3.4/X3.5 รองรับการสลับโดเมน, ธีมสีอ่อน/เข้ม, ขนาดมาตรฐาน/แคบ, ไอคอนช่วยเหลือ, รีเฟรชอัตโนมัติ และสคริปต์เสริมสำหรับมือถือบางหน้า
+- 📝 [UI/UX] เผยแพร่ต้นฉบับภายใต้สัญญาอนุญาต Apache License 2.0 บน [https://github.com/popcorner/discuz_recaptcha](https://github.com/popcorner/discuz_recaptcha)
+- 🔖 [Version] รุ่นต้นน้ำ `v1.1.3`

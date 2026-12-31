@@ -1,50 +1,61 @@
 <?php
 /**
- *	[reCAPTCHA(cdc_recaptcha.seccode_recaptcha)] (C)2019-2099 Powered by popcorner.
- *	Version: 1.1.1
- *	Date: 2019-12-10 21:49
- *  Licensed under the Apache License, Version 2.0
+ * [Discuz! X5.0] Google reCAPTCHA Plugin (cdc_recaptcha) — คลาสเชื่อมต่อระบบรหัสยืนยัน (SecCode)
+ *
+ * Originally created by popcorner (https://github.com/popcorner/discuz_recaptcha)
+ * Refactored & maintained for Discuz! X5.0 by Discuz! TH (https://www.discuzth.com)
+ * Repository: https://github.com/jaideejung007/discuz_recaptcha
+ *
+ * @package cdc_recaptcha
+ * @author popcorner (Original Author)
+ * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
+ * @copyright 2019 popcorner; 2027 Discuz! TH
+ * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
+ * @version 2.0.0
  */
 
 if(!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
+
 class seccode_recaptcha {
 
-	public $version = '1.1.1';
-	public $name = 'recaptcha';
-	public $description = '';
-	public $copyright = 'popcorner';
-	public $customname = '';
-	public $domainlist = array('','www.google.com','www.recaptcha.net','recaptcha.net','recaptcha.google.cn');
+	public string $version = '2.0.0';
+	public string $name = 'recaptcha';
+	public string $description = '';
+	public string $copyright = 'popcorner (Maintained by Discuz! TH)';
+	public string $customname = '';
 
-	public function check($value, $idhash) {
-		global $_G;
-		if(!isset($_G['cache']['plugin'])) {
-			loadcache('plugin');
-		}
-		if(!isset($_GET['g-recaptcha-response']) || !$_GET['g-recaptcha-response'] || !$_G['cache']['plugin']['cdc_recaptcha']['pubkey'] || !$_G['cache']['plugin']['cdc_recaptcha']['privkey']) {
-			return false;
-		}
-		$gdomain = $_G['cache']['plugin']['cdc_recaptcha']['domain'];
-		$gdomain = $gdomain?intval($gdomain):2;
-		$postdata = array('secret'=>$_G['cache']['plugin']['cdc_recaptcha']['privkey'],'response'=>$_GET['g-recaptcha-response'],'remoteip'=>$_G['clientip']);
-		$resp = dfsockopen('https://'.$this->domainlist[$gdomain].'/recaptcha/api/siteverify',0,$postdata);
-		if(json_decode($resp,true)['success']) {
-			return true;
-		} else {
-			return false;
-		}
+	/**
+	 * ตรวจสอบความถูกต้องของรหัสยืนยัน Google reCAPTCHA v2
+	 *
+	 * @param mixed $value ค่าจากฟิลด์ seccodeverify
+	 * @param string $idhash รหัสแฮชประจำตำแหน่งรหัสยืนยัน
+	 * @param array<string, mixed> $seccheck ข้อมูลแถวจากตาราง common_seccheck
+	 * @param int $fromjs ระบุว่าเรียกจาก AJAX หรือไม่
+	 * @param string $modid รหัสโมดูลต้นทาง
+	 * @param bool $verifyonly หากเป็น true จะตรวจรูปแบบเบื้องต้นเพื่อไม่เผา Token
+	 * @return bool
+	 */
+	public function check($value, $idhash, $seccheck = [], $fromjs = 0, $modid = '', $verifyonly = false): bool {
+		return cdc_recaptcha\lib_seccode::check(
+			(string)$value,
+			(string)$idhash,
+			is_array($seccheck) ? $seccheck : [],
+			intval($fromjs),
+			(string)$modid,
+			(bool)$verifyonly
+		);
 	}
 
-	public function make($idhash) {
-		global $_G;
-		loadcache('cdc_recaptcha');
-		if(!isset($_G['cache']['cdc_recaptcha']) || !$_G['cache']['cdc_recaptcha'][0]) {
-			echo lang('plugin/cdc_recaptcha','nokey_error');
-		} else {
-			echo $_G['cache']['cdc_recaptcha'][0].$idhash.$_G['cache']['cdc_recaptcha'][1];
-		}
+	/**
+	 * แสดงผลโค้ดสำหรับฝังวิดเจ็ต Google reCAPTCHA v2 บน PC, Mobile Touch และ AdminCP
+	 *
+	 * @param string $idhash รหัสแฮชประจำตำแหน่งรหัสยืนยัน
+	 * @param string $modid รหัสโมดูลต้นทาง
+	 * @return void
+	 */
+	public function make($idhash, $modid = ''): void {
+		echo cdc_recaptcha\lib_seccode::make((string)$idhash, (string)$modid);
 	}
 }
-?>

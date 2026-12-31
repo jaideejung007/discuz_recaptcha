@@ -1,0 +1,248 @@
+{
+	"Title": "Discuz! Plugin",
+	"Version": "X5.0",
+	"Time": "2027-01-01 00:00",
+	"From": "Discuz! TH (https://www.discuzth.com)",
+	"Data": {
+		"plugin": {
+			"available": "1",
+			"adminid": "0",
+			"name": "name",
+			"identifier": "cdc_recaptcha",
+			"description": "description",
+			"datatables": "",
+			"directory": "cdc_recaptcha/",
+			"copyright": "copyright",
+			"version": "2.0.0",
+			"__modules": [
+				{
+					"name": "hook",
+					"param": "",
+					"menu": "",
+					"url": "",
+					"type": "11",
+					"adminid": "0",
+					"displayorder": "0",
+					"navtitle": "",
+					"navicon": "",
+					"navsubname": "",
+					"navsuburl": ""
+				},
+				{
+					"name": "hook",
+					"param": "",
+					"menu": "",
+					"url": "",
+					"type": "28",
+					"adminid": "0",
+					"displayorder": "0",
+					"navtitle": "",
+					"navicon": "",
+					"navsubname": "",
+					"navsuburl": ""
+				},
+				{
+					"name": "admin",
+					"param": "",
+					"menu": "mod_admin_status",
+					"url": "",
+					"type": "3",
+					"adminid": "1",
+					"displayorder": "0",
+					"navtitle": "",
+					"navicon": "",
+					"navsubname": "",
+					"navsuburl": ""
+				}
+			]
+		},
+		"version": "X5.0",
+		"var": [
+			{
+				"displayorder": 0,
+				"title": "var_domain_title",
+				"description": "var_domain_desc",
+				"variable": "domain",
+				"type": "select",
+				"value": "2",
+				"extra": "var_domain_extra"
+			},
+			{
+				"displayorder": 1,
+				"title": "var_pubkey_title",
+				"description": "var_pubkey_desc",
+				"variable": "pubkey",
+				"type": "text",
+				"value": "",
+				"extra": ""
+			},
+			{
+				"displayorder": 2,
+				"title": "var_privkey_title",
+				"description": "var_privkey_desc",
+				"variable": "privkey",
+				"type": "text",
+				"value": "",
+				"extra": ""
+			},
+			{
+				"displayorder": 3,
+				"title": "var_verify_hostname_title",
+				"description": "var_verify_hostname_desc",
+				"variable": "verify_hostname",
+				"type": "radio",
+				"value": "1",
+				"extra": ""
+			},
+			{
+				"displayorder": 4,
+				"title": "var_timeout_title",
+				"description": "var_timeout_desc",
+				"variable": "timeout",
+				"type": "number",
+				"value": "5",
+				"extra": ""
+			},
+			{
+				"displayorder": 5,
+				"title": "var_cname_title",
+				"description": "var_cname_desc",
+				"variable": "cname",
+				"type": "text",
+				"value": "",
+				"extra": ""
+			},
+			{
+				"displayorder": 6,
+				"title": "var_theme_title",
+				"description": "var_theme_desc",
+				"variable": "theme",
+				"type": "select",
+				"value": "2",
+				"extra": "var_theme_extra"
+			},
+			{
+				"displayorder": 7,
+				"title": "var_size_title",
+				"description": "var_size_desc",
+				"variable": "size",
+				"type": "select",
+				"value": "2",
+				"extra": "var_size_extra"
+			},
+			{
+				"displayorder": 8,
+				"title": "var_hlang_title",
+				"description": "var_hlang_desc",
+				"variable": "hlang",
+				"type": "text",
+				"value": "",
+				"extra": ""
+			},
+			{
+				"displayorder": 9,
+				"title": "var_loadicon_title",
+				"description": "var_loadicon_desc",
+				"variable": "loadicon",
+				"type": "select",
+				"value": "1",
+				"extra": "var_loadicon_extra"
+			},
+			{
+				"displayorder": 10,
+				"title": "var_helpicon_title",
+				"description": "var_helpicon_desc",
+				"variable": "helpicon",
+				"type": "select",
+				"value": "1",
+				"extra": "var_helpicon_extra"
+			},
+			{
+				"displayorder": 11,
+				"title": "var_helptype_title",
+				"description": "var_helptype_desc",
+				"variable": "helptype",
+				"type": "select",
+				"value": "3",
+				"extra": "var_helptype_extra"
+			},
+			{
+				"displayorder": 12,
+				"title": "var_helpcont_title",
+				"description": "var_helpcont_desc",
+				"variable": "helpcont",
+				"type": "textarea",
+				"value": "",
+				"extra": ""
+			},
+			{
+				"displayorder": 13,
+				"title": "var_helplink_title",
+				"description": "var_helplink_desc",
+				"variable": "helplink",
+				"type": "text",
+				"value": "misc.php?mod=faq",
+				"extra": ""
+			},
+			{
+				"displayorder": 14,
+				"title": "var_refresh_title",
+				"description": "var_refresh_desc",
+				"variable": "refresh",
+				"type": "radio",
+				"value": "1",
+				"extra": ""
+			},
+			{
+				"displayorder": 15,
+				"title": "var_autoref_title",
+				"description": "var_autoref_desc",
+				"variable": "autoref",
+				"type": "radio",
+				"value": "1",
+				"extra": ""
+			},
+			{
+				"displayorder": 16,
+				"title": "var_refdelay_title",
+				"description": "var_refdelay_desc",
+				"variable": "refdelay",
+				"type": "number",
+				"value": "2000",
+				"extra": ""
+			},
+			{
+				"displayorder": 17,
+				"title": "var_errormsg_title",
+				"description": "var_errormsg_desc",
+				"variable": "errormsg",
+				"type": "textarea",
+				"value": "",
+				"extra": ""
+			},
+			{
+				"displayorder": 18,
+				"title": "var_delaytime_title",
+				"description": "var_delaytime_desc",
+				"variable": "delaytime",
+				"type": "number",
+				"value": "3000",
+				"extra": ""
+			},
+			{
+				"displayorder": 19,
+				"title": "var_tabindex_title",
+				"description": "var_tabindex_desc",
+				"variable": "tabindex",
+				"type": "number",
+				"value": "0",
+				"extra": ""
+			}
+		],
+		"license": "license",
+		"intro": "intro",
+		"installfile": "install.php",
+		"upgradefile": "upgrade.php",
+		"uninstallfile": "uninstall.php"
+	}
+}

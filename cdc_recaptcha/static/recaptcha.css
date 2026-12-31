@@ -1,0 +1,191 @@
+/**
+ * [Discuz! X5.0] Google reCAPTCHA Plugin (cdc_recaptcha) — BEM Stylesheet (Dual-Theme Dark Mode)
+ *
+ * Originally created by popcorner (https://github.com/popcorner/discuz_recaptcha)
+ * Refactored & maintained for Discuz! X5.0 by Discuz! TH (https://www.discuzth.com)
+ * Repository: https://github.com/jaideejung007/discuz_recaptcha
+ *
+ * @package cdc_recaptcha
+ * @author popcorner (Original Author)
+ * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
+ * @copyright 2019 popcorner; 2027 Discuz! TH
+ * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
+ * @version 2.0.0
+ */
+
+.dzth-cap-host {
+	display: inline-block;
+	vertical-align: top;
+	max-width: 100%;
+}
+
+.dzth-cap-host--mobile {
+	display: block;
+	width: 100%;
+}
+
+.dzth-cap-check {
+	display: none;
+}
+
+.dzth-cap-slot {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.dzth-cap {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 100%;
+	box-sizing: border-box;
+	color: var(--dzth-text-primary, var(--comiis-text-primary, #333333));
+}
+
+.dzth-cap--mobile {
+	display: flex;
+	width: 100%;
+}
+
+.dzth-cap__main {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	max-width: 100%;
+}
+
+.dzth-cap__widget {
+	display: inline-block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.dzth-cap__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	font-size: 12px;
+	line-height: 1.4;
+	background: var(--dzth-bg-subtle, var(--comiis-bg-subtle, #f5f6f8));
+	border: 1px solid var(--dzth-border-color, var(--comiis-border-color, #e5e7eb));
+	color: var(--dzth-text-secondary, var(--comiis-text-secondary, #555555));
+}
+
+.dzth-cap__status--error {
+	background: var(--dzth-danger-bg, var(--comiis-danger-bg, #fef2f2));
+	border-color: var(--dzth-danger-border, var(--comiis-danger-border, #fecaca));
+	color: var(--dzth-danger-text, var(--comiis-danger-text, #b91c1c));
+}
+
+.dzth-cap__spinner {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--dzth-border-color, var(--comiis-border-color, #d1d5db));
+	border-top-color: var(--dzth-accent, var(--comiis-accent, #2b7acd));
+	border-radius: 50%;
+	animation: dzth-cap-spin 0.75s linear infinite;
+	flex-shrink: 0;
+}
+
+@keyframes dzth-cap-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.dzth-cap__tools {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 12px;
+}
+
+.dzth-cap__btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 4px;
+	border: 1px solid var(--dzth-border-color, var(--comiis-border-color, #d9dee3));
+	background: var(--dzth-bg-card, var(--comiis-bg-card, #ffffff));
+	color: var(--dzth-link-color, var(--comiis-link-color, #2b7acd));
+	font-size: 12px;
+	line-height: 1.5;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dzth-cap__btn:hover {
+	background: var(--dzth-bg-hover, var(--comiis-bg-hover, #f0f4f8));
+	text-decoration: none;
+}
+
+.dzth-cap__notice,
+.dzth-cap-notice {
+	display: inline-block;
+	padding: 6px 10px;
+	border-radius: 4px;
+	font-size: 12px;
+	line-height: 1.45;
+	background: var(--dzth-warning-bg, var(--comiis-warning-bg, #fffbeb));
+	border: 1px solid var(--dzth-warning-border, var(--comiis-warning-border, #fde68a));
+	color: var(--dzth-warning-text, var(--comiis-warning-text, #92400e));
+}
+
+.dzth-cap__helptip {
+	padding: 6px 10px;
+	border-radius: 4px;
+	font-size: 12px;
+	line-height: 1.45;
+	background: var(--dzth-bg-subtle, var(--comiis-bg-subtle, #f5f6f8));
+	border: 1px solid var(--dzth-border-color, var(--comiis-border-color, #e5e7eb));
+	color: var(--dzth-text-secondary, var(--comiis-text-secondary, #4b5563));
+}
+
+/* Dual-Theme Dark Mode Support (discuz_theme_n7 & dzth_carbon_next) */
+body.comiis_hei .dzth-cap,
+body.dzth_hei .dzth-cap {
+	color: var(--dzth-text-primary, var(--comiis-text-primary, #e5e7eb));
+}
+
+body.comiis_hei .dzth-cap__status,
+body.dzth_hei .dzth-cap__status,
+body.comiis_hei .dzth-cap__helptip,
+body.dzth_hei .dzth-cap__helptip {
+	background: var(--dzth-bg-subtle, var(--comiis-bg-subtle, #1f242c));
+	border-color: var(--dzth-border-color, var(--comiis-border-color, #333b48));
+	color: var(--dzth-text-secondary, var(--comiis-text-secondary, #cbd5e1));
+}
+
+body.comiis_hei .dzth-cap__status--error,
+body.dzth_hei .dzth-cap__status--error {
+	background: rgba(185, 28, 28, 0.16);
+	border-color: rgba(248, 113, 113, 0.35);
+	color: #fca5a5;
+}
+
+body.comiis_hei .dzth-cap__btn,
+body.dzth_hei .dzth-cap__btn {
+	background: var(--dzth-bg-card, var(--comiis-bg-card, #252b35));
+	border-color: var(--dzth-border-color, var(--comiis-border-color, #3a4352));
+	color: var(--dzth-link-color, var(--comiis-link-color, #60a5fa));
+}
+
+body.comiis_hei .dzth-cap__btn:hover,
+body.dzth_hei .dzth-cap__btn:hover {
+	background: var(--dzth-bg-hover, var(--comiis-bg-hover, #2f3744));
+}
+
+body.comiis_hei .dzth-cap__notice,
+body.dzth_hei .dzth-cap__notice,
+body.comiis_hei .dzth-cap-notice,
+body.dzth_hei .dzth-cap-notice {
+	background: rgba(217, 119, 6, 0.16);
+	border-color: rgba(251, 191, 36, 0.35);
+	color: #fcd34d;
+}
