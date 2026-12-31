@@ -11,7 +11,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.1
+ * @version 2.0.2
  */
 
 if(!defined('IN_DISCUZ')) {
@@ -20,7 +20,7 @@ if(!defined('IN_DISCUZ')) {
 
 class seccode_recaptcha {
 
-	public string $version = '2.0.1';
+	public string $version = '2.0.2';
 	public string $name = 'recaptcha';
 	public string $description = '';
 	public string $copyright = 'popcorner (Maintained by Discuz! TH)';

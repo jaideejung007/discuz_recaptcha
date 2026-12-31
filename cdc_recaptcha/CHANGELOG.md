@@ -1,5 +1,16 @@
 # CHANGELOG - Google reCAPTCHA for Discuz! X5.0 (`cdc_recaptcha`)
 
+## v2.0.2 (2027-01-01)
+
+🆙 v2.0.2: ลบแถบ Scrollbar ข้างกล่อง reCAPTCHA ทุกเทมเพลต และปรับปรุงการตรวจจับโหมดมืด/สว่างอัตโนมัติตามสีพื้นหลังหน้าเว็บจริง
+Description:
+- 🎨 [UI/UX] เปลี่ยน `.dzth-cap__widget` จาก `overflow-x: auto` เป็น `overflow: visible; line-height: 0;` พร้อมกำหนด `.dzth-cap__widget iframe { display: block; }` กำจัดแถบ Scrollbar แนวตั้งข้างกล่อง reCAPTCHA ในทุกเทมเพลต (`default`, `discuz_theme_n7`, `dzth_carbon_next`, Mobile Touch)
+- ✨ [Feature] ปรับปรุง `detectTheme('auto')` ใน `static/recaptcha.js` ให้ตรวจสอบคลาสโหมดมืดของธีม (`body.dzth_hei`, `body.comiis_hei`) ตามด้วยค่าความสว่างพื้นหลังจริง (`getComputedStyle` Relative Luminance) ของคอนเทนเนอร์ฟอร์ม/หน้าเว็บก่อน Fallback ไปยัง `prefers-color-scheme: dark` เพื่อให้หน้าเว็บพื้นสีขาวแสดงวิดเจ็ตสีอ่อนตรงตามธีมจริงแม้ระบบปฏิบัติการเปิดโหมดมืด
+- 📝 [UI/UX] อัปเดตเอกสาร `CHANGELOG.md`, `README.md` และ `AGENTS.md` ให้สอดคล้องกับรุ่น `v2.0.2`
+- 🔖 [Version] อัปเดตเลขเวอร์ชันเป็น `v2.0.2` ใน `discuz_plugin_cdc_recaptcha.json`, `lib/lib_config.php`, `seccode/seccode_recaptcha.php`, `static/recaptcha.css` และ `static/recaptcha.js`
+
+---
+
 ## v2.0.1 (2027-01-01)
 
 🆙 v2.0.1: แก้ไขบั๊กกล่อง reCAPTCHA ไม่แสดงผลและแถว "รหัสยืนยัน:" ชิดซ้ายบนหน้า Login/Register ของธีม `discuz_theme_n7` และ `dzth_carbon_next`

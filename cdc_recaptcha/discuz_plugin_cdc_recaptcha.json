@@ -1,7 +1,7 @@
 {
 	"Title": "Discuz! Plugin",
 	"Version": "X5.0",
-	"Time": "2027-01-01 00:10",
+	"Time": "2027-01-01 00:20",
 	"From": "Discuz! TH (https://www.discuzth.com)",
 	"Data": {
 		"plugin": {
@@ -13,7 +13,7 @@
 			"datatables": "",
 			"directory": "cdc_recaptcha/",
 			"copyright": "copyright",
-			"version": "2.0.1",
+			"version": "2.0.2",
 			"__modules": [
 				{
 					"name": "hook",

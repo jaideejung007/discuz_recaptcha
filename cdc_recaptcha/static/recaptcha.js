@@ -10,7 +10,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.1
+ * @version 2.0.2
  */
 
 (function (window, document) {
@@ -62,13 +62,48 @@
 		return fallback || '';
 	}
 
-	function detectTheme(mode) {
+	function parseRgbLuminance(bgColor) {
+		if (!bgColor || bgColor === 'transparent') {
+			return null;
+		}
+		var m = bgColor.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+		if (!m) {
+			return null;
+		}
+		if (typeof m[4] !== 'undefined' && parseFloat(m[4]) === 0) {
+			return null;
+		}
+		var r = parseInt(m[1], 10) / 255;
+		var g = parseInt(m[2], 10) / 255;
+		var b = parseInt(m[3], 10) / 255;
+		return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	}
+
+	function detectTheme(mode, showEl) {
 		if (mode === 'light' || mode === 'dark') {
 			return mode;
 		}
 		var body = document.body;
 		if (body && (body.classList.contains('dzth_hei') || body.classList.contains('comiis_hei'))) {
 			return 'dark';
+		}
+		if (typeof window.getComputedStyle === 'function') {
+			var el = showEl || body;
+			var depth = 0;
+			while (el && el.nodeType === 1 && depth < 12) {
+				var lum = parseRgbLuminance(window.getComputedStyle(el).backgroundColor);
+				if (lum !== null) {
+					return lum < 0.5 ? 'dark' : 'light';
+				}
+				el = el.parentNode;
+				depth++;
+			}
+			if (body) {
+				var bodyLum = parseRgbLuminance(window.getComputedStyle(body).backgroundColor);
+				if (bodyLum !== null) {
+					return bodyLum < 0.5 ? 'dark' : 'light';
+				}
+			}
 		}
 		if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
 			return 'dark';
@@ -325,7 +360,7 @@
 		}
 
 		var cfg = state.config;
-		var theme = detectTheme(cfg.theme);
+		var theme = detectTheme(cfg.theme, state.showEl);
 		var size = detectSize(cfg.size, cfg.isMobile, state.showEl);
 
 		try {

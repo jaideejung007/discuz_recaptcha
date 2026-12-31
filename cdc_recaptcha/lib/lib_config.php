@@ -11,7 +11,7 @@
  * @maintainer jaideejung007 — Discuz! TH (https://www.discuzth.com)
  * @copyright 2019 popcorner; 2027 Discuz! TH
  * @license https://www.apache.org/licenses/LICENSE-2.0 Apache License 2.0
- * @version 2.0.1
+ * @version 2.0.2
  */
 
 namespace cdc_recaptcha;
@@ -23,7 +23,7 @@ if(!defined('IN_DISCUZ')) {
 class lib_config {
 
 	public const PLUGIN_ID = 'cdc_recaptcha';
-	public const PLUGIN_VERSION = '2.0.1';
+	public const PLUGIN_VERSION = '2.0.2';
 	public const SECCODE_TYPE = 'cdc_recaptcha:recaptcha';
 
 	/**
